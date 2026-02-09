@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: splitwise_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: splitwise
+    ports:
+      - "5433:5432"
+    volumes:
+      - splitwise_pgdata:/var/lib/postgresql/data
+
+volumes:
+  splitwise_pgdata:
